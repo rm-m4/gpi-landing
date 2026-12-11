@@ -1,0 +1,989 @@
+<!doctype html>
+<!-- Bond Utsav, winter theme. Hand-made; the bond data between GEN markers, the navbar and the footer
+     are written by pages/_utsav_winter.py from crawl/raw/prod_bond-utsav-2026-12-10.html. Rerun it after
+     editing anything outside the markers is fine; edits inside them are lost.
+     COPY: every word is from goldenpi.com/bond-utsav as served on 2026-12-10 (content fidelity, user
+     2026-12-10). "Bond Utsav offers" is the live page's own label for the four offer tiles. -->
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoldenPi Bond Utsav | Invest in Bonds Online with returns up to 14%</title>
+<meta name="description" content="Discover a special collection of bonds for limited time on GoldenPi, India's Trusted online platform for buying Listed Corporate Bonds. Start Investing with just ₹10000 &amp; Earn up to 14%">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GoldenPi Bond Utsav | Invest in Bonds Online with returns up to 14%">
+<meta property="og:description" content="Discover a special collection of bonds for limited time on GoldenPi. Start Investing with just ₹10000 &amp; Earn up to 14%">
+<meta property="og:image" content="bond-utsav-winter-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/goldenpi-logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0e0c09">
+<!-- <link rel="canonical" href="https://goldenpi.com/bond-utsav"> once this ships on goldenpi.com -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="../assets/taste-kit/system.css">
+<link rel="stylesheet" href="../assets/taste-kit/ui/cards.css">
+<link rel="stylesheet" href="../assets/taste-kit/motion/motion.css">
+<link rel="stylesheet" href="../assets/taste-kit/layout/layout.css">
+<link rel="stylesheet" href="../assets/taste-kit/icons/icon.css">
+<link rel="stylesheet" href="../assets/taste-kit/moments/line-carries-colour/moment.css">
+<!-- the site chrome: the released navbar and the logged-in footer (pages/_web_v1.py, _build.py) -->
+<link rel="stylesheet" href="../assets/final.css">
+<link rel="stylesheet" href="../assets/navbar.css">
+<!-- GoldenPi's own colours through start.mjs brand (bg #0e0c09, surface #1a1510, ink #f4e9c8, gold #d4af37);
+     Satoshi in place of the dealt Manrope: the brand's typeface (user, 2026-12-10). -->
+<style>
+:root {
+  --p-bg: #0e0c09; --p-surface: #1a1510; --p-ink: #f4e9c8; --p-muted: #b9ad92;
+  --p-accent: #d4af37; --p-accent-ink: #0e0c09; --p-action: #d4af37; --p-action-ink: #0e0c09;
+  --p-inv-bg: #f4e9c8; --p-inv-surface: #e1d7b9; --p-inv-ink: #0e0c09; --p-inv-muted: #5a5548;
+  --p-inv-accent: #0e0c09; --p-inv-accent-ink: #f4e9c8; --p-inv-action: #0e0c09; --p-inv-action-ink: #f4e9c8;
+  --font-display: "Satoshi", system-ui, sans-serif;
+  --font-text: "Satoshi", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/taste-kit/moments/moments.js">
+<link rel="modulepreload" href="../assets/taste-kit/moments/lib.js">
+<link rel="modulepreload" href="../assets/taste-kit/moments/line-carries-colour/moment.js">
+<!-- page CSS: the site navbar pinned over the hero, the snowfall frame, and the bond card's inside -->
+<style>
+  /* the site navbar: fixed over the hero (taste's header model), its own 68 / 60px height as --nav;
+     on a phone its bottom tab bar is the page's --bar */
+  :root { --nav: 68px; }
+  .nb-slot { position: fixed; inset: 0 0 auto 0; }
+  @media (max-width: 999px) {
+    :root { --nav: 60px; --bar: calc(62px + env(safe-area-inset-bottom, 0px)); }
+    body:has(.nb-slot) { padding-bottom: 0; }
+    #hero { --bar: calc(62px + env(safe-area-inset-bottom, 0px)); } /* the tab bar is always there, the hero too pads for it */
+  }
+  /* the site chrome's container on the page's own .wrap lines (taste: equal edges, one wrap top to bottom) */
+  .gp-shell { width: min(100% - 2 * var(--gut), 1280px); margin-inline: auto; padding-inline: 0; }
+  .gp-skip:focus { position: fixed; top: 8px; left: 8px; z-index: 60; padding: 10px 16px; background: var(--p-ink); color: var(--p-bg); border-radius: var(--r-sm); }
+  .gp-skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* hero: the night forest fills the art frame, snow falls over it, the Deal of the Day sits low left */
+  .hero__art { background: #0b1220; }
+  .hero__art > .frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .bu-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero__art > .bu-deal { position: absolute; left: var(--s-6); bottom: var(--s-6); width: min(340px, calc(100% - 2 * var(--s-6))); }
+  .hero-notice { color: var(--accent); }
+  .hero__lead b { font-weight: 500; color: var(--ink); }
+  .hero__lead em { font-style: normal; color: var(--accent); }
+
+  .bu-deal { background: var(--p-surface); border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent);
+             border-radius: var(--r-lg); padding: var(--s-5); display: grid; gap: var(--s-3); box-shadow: 0 24px 48px -24px rgb(0 0 0 / .7); }
+  .bu-deal__tag { margin: 0; font: 500 var(--t-label)/1 var(--font-text); color: var(--accent); }
+  .bu-deal__id { display: flex; align-items: center; gap: var(--s-3); }
+  .bu-deal__id img { width: 44px; height: 44px; border-radius: var(--r-sm); background: #fff; object-fit: contain; padding: 4px; }
+  .bu-deal__id p { margin: 0; font: 500 var(--t-card)/1.3 var(--font-text); }
+  .bu-deal__rate { margin: 0; display: flex; align-items: baseline; gap: var(--s-2); }
+  .bu-deal__rate b { font: 500 38px/1 var(--font-display); letter-spacing: -0.02em; color: var(--accent); }
+  .bu-deal__rate span { color: var(--muted); font-size: var(--t-small); }
+  .bu-deal__facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3); margin: 0; padding-top: var(--s-3); border-top: 1px solid var(--line); }
+  .bu-deal__facts dt { font-size: var(--t-label); color: var(--muted); }
+  .bu-deal__facts dd { margin: 2px 0 0; font-weight: 500; }
+
+  /* offers: four photographs, the title and the line under each */
+  .bu-offers { list-style: none; margin: 0; padding: 0; }
+  .bu-offers li { display: grid; gap: var(--s-3); align-content: start; }
+  .bu-offers .frame { aspect-ratio: 3 / 5; }
+  .bu-offers h3 { margin: var(--s-2) 0 0; font: 500 var(--t-card)/1.3 var(--font-text); }
+  .bu-offers p { margin: 0; color: var(--ink); }
+
+  /* bond cards: five a row on a desktop (ten = two full rows), two on a tablet, one on a phone */
+  .bu-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); }
+  .bu-cards > li { display: grid; }
+  .bu-card { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-5); color: var(--ink); text-decoration: none; }
+  .bu-card__facts { margin-top: auto; }
+  .bu-card__id { display: flex; align-items: center; gap: var(--s-3); }
+  .bu-card__id img, .bu-row__id img { border-radius: var(--r-sm); background: #fff; object-fit: contain; padding: 3px; flex: none; }
+  .bu-card h3 { margin: 0; font: 500 var(--t-body)/1.3 var(--font-text); }
+  .bu-card__sold { margin: 2px 0 0; font-size: var(--t-label); color: var(--muted); }
+  .bu-card__rate { margin: 0; display: flex; align-items: baseline; gap: var(--s-1); flex-wrap: wrap; }
+  .bu-card__rate b { font: 500 32px/1 var(--font-display); letter-spacing: -0.02em; color: var(--accent); }
+  .bu-card__rate span { font-size: var(--t-small); color: var(--muted); }
+  .bu-card__rate s, .bu-row__rate s { font-size: var(--t-small); color: var(--muted); margin-left: var(--s-2); }
+  .bu-card__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); }
+  .bu-card__tags li { font-size: var(--t-label); padding: 3px var(--s-2); border-radius: var(--r-sm); border: 1px solid var(--line); color: var(--ink); }
+  .bu-card__facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: var(--s-2); margin: 0; padding-top: var(--s-3); border-top: 1px solid var(--line); }
+  .bu-card__facts dt { font-size: var(--t-label); color: var(--muted); }
+  .bu-card__facts dd { margin: 2px 0 0; font-size: var(--t-small); font-weight: 500; }
+  .bu-card__note { margin: 0; font-size: var(--t-label); line-height: 1.45; color: var(--muted); }
+
+  /* Most Popular's second screen: the five cards, then the winter night across the wrap to the screen's foot */
+  #popular .group:last-child { display: flex; flex-direction: column; gap: var(--gutter); }
+  #popular .bu-strip { flex: 1 1 auto; min-height: 160px; }
+  @media (max-width: 1279px) { #popular .bu-strip { display: none; } }
+  /* Newly Launched: three cards and the moonlit forest, one row */
+  #new .bu-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #new .frame { height: 100%; min-height: 480px; }
+
+  /* Choose Your Category: the ten pills, then All Bonds as rows */
+  .bu-pills { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-5); }
+  .bu-pill { display: inline-flex; align-items: center; height: 36px; padding: 0 var(--s-4); border-radius: 999px; border: 1px solid var(--line);
+             font: 500 var(--t-small)/1 var(--font-text); color: var(--muted); }
+  .bu-pill.is-on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #0e0c09); }
+  .bu-pill[aria-disabled="true"] { opacity: .55; }
+  .bu-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .bu-row { display: grid; grid-template-columns: 2.2fr 1.6fr 1fr 1.1fr 1fr 1fr; align-items: center; gap: var(--s-4);
+            min-height: 46px; padding: 6px var(--s-5); border-radius: var(--r-md); background: var(--p-surface);
+            color: var(--ink); text-decoration: none; font-size: var(--t-small); line-height: 22px; }
+  .bu-row:hover { background: color-mix(in oklab, var(--accent) 10%, var(--p-surface)); }
+  .bu-row__rate b { line-height: 22px; }
+  .bu-row__id { display: flex; align-items: center; gap: var(--s-3); }
+  .bu-row__id b, .bu-row__rate b { font-weight: 500; font-size: var(--t-body); line-height: 22px; }
+  .bu-row__rate b { color: var(--accent); }
+  .bu-row__k { color: var(--muted); font-size: var(--t-label); margin-right: var(--s-1); }
+  .bu-row__sold { color: var(--muted); text-align: right; }
+
+  /* 1024 to 1279: Newly Launched keeps its four columns */
+  @media (min-width: 1024px) and (max-width: 1279px) { #new .frame { min-height: 420px; } }
+  /* 640 to 1279: Most Popular as one-line cards, five a screen */
+  @media (min-width: 640px) and (max-width: 1279px) {
+    #popular .bu-cards { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+    #popular .bu-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.3fr);
+                        grid-template-areas: "id rate facts" "tags note note"; align-items: center; gap: var(--s-2) var(--s-5); padding: var(--s-3) var(--s-5); }
+    #popular .bu-card__id { grid-area: id; } #popular .bu-card__rate { grid-area: rate; } #popular .bu-card__tags { grid-area: tags; }
+    #popular .bu-card__facts { grid-area: facts; border-top: 0; padding-top: 0; margin: 0; } #popular .bu-card__note { grid-area: note; }
+    #popular .bu-card__rate b { font-size: 26px; }
+    #popular .bu-card__id > div { display: flex; align-items: baseline; gap: var(--s-2); flex-wrap: wrap; }
+    #popular .bu-card__sold { margin: 0; }
+
+    #popular .bu-card { grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr) minmax(0, 1.5fr); padding: var(--s-2) var(--s-5); row-gap: var(--s-1); }
+    #popular .bu-card__rate b { line-height: 1; }
+    #popular .bu-card__tags li { padding: 2px var(--s-2); }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #popular .bu-card__facts > div { display: flex; align-items: baseline; gap: var(--s-1); }
+    #popular .bu-card__facts dd { margin: 0; }
+  }
+  /* 640 to 1023: offers two by two, Newly Launched three cards over a wide strip of the forest */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .bu-offers > li { grid-column: span 6; } .bu-offers .frame { aspect-ratio: 3 / 2; }
+    #new .bu-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #new .bu-cards > li:last-child { grid-column: 1 / -1; } #new .frame { min-height: 0; height: auto; aspect-ratio: 21 / 8; }
+    .bu-row { grid-template-columns: 1.8fr 1.5fr 1fr 1.2fr 1fr 1fr; gap: var(--s-3); }
+  }
+  @media (max-width: 639px) {
+    .bu-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bu-offers > li { grid-column: auto; } .bu-offers .frame { aspect-ratio: 1; }
+    .bu-cards, #new .bu-cards { grid-template-columns: minmax(0, 1fr); }
+    #new .frame { min-height: 0; height: auto; aspect-ratio: 1; }
+    #new, #categories { --hm: 2; }
+    .bu-deal__rate b { font-size: 30px; } .bu-card__rate b { font-size: 28px; }
+    .bu-row { grid-template-columns: 1fr auto; row-gap: var(--s-1); padding: var(--s-3) 0; }
+    .bu-row__sold { text-align: left; }
+  }
+</style>
+<!-- ggn-footer: styles; pages/_build.py -->
+<style>
+  /* The light scheme from the GoldenPi Web Design Figma, footer
+     frame 242:21690. Same blocks as footer-taste.html, the dark version; only colour and chrome change. */
+  .ft {
+    --ft-bg: #fcfbfa;          /* Figma "bg ligh" */
+    --ft-band: #f0ece6;        /* lower band, sampled from the frame */
+    --ft-ink: #322811;         /* "darker brown" */
+    --ft-muted: #514834;       /* "brown dark" */
+    --ft-faint: #666666;       /* "subtext" */
+    --ft-line: #e7e3d999;      /* "stroke light" */
+    --ft-card: #ffffff;
+    --ft-accent: #a67c00;      /* "icon" */
+    position: relative;
+    overflow: hidden;
+    margin-top: 72px;
+    background: var(--ft-bg);
+    color: var(--ft-muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .ft a { color: inherit; text-decoration: none; }
+  .ft a:focus-visible, .ft button:focus-visible, .ft summary:focus-visible {
+    outline: 2px solid var(--ft-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .ft h2, .ft h3 { color: var(--ft-ink); font-weight: 700; }
+
+  /* The pi mark the live footer carries, drifting slowly top right. */
+  .ft__pi {
+    position: absolute;
+    top: -40px;
+    right: -60px;
+    width: 420px;
+    pointer-events: none;
+    animation: ft-drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes ft-drift { to { transform: translate(-24px, 28px) rotate(-4deg); } }
+
+  .ft__inner { position: relative; }
+
+  /* ----------------------------------------------------------- main grid */
+  .ft-main { display: grid; gap: 40px 32px; padding-block: 56px 44px; }
+  @media (min-width: 640px) { .ft-main { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .ft-main { grid-template-columns: 1.5fr repeat(4, 1fr); } }
+  .ft-brand address { margin-top: 12px; font-style: normal; }
+  .ft-brand__co { margin-top: 20px; color: var(--ft-ink); font-weight: 700; }
+  .ft-brand__tel a { color: var(--ft-ink); font-weight: 700; }
+  .ft-social { display: flex; gap: 10px; margin-top: 22px; }
+  .ft-social a {
+    display: grid; place-items: center; width: 40px; height: 40px;
+    border: 1px solid var(--ft-line); border-radius: 50%;
+    transition: transform 0.25s var(--ease), background-color 0.25s, border-color 0.25s;
+  }
+  .ft-social a:hover { transform: translateY(-3px); background: rgba(212, 175, 55, 0.16); border-color: var(--ft-accent); }
+  .ft-social img { width: 16px; height: 16px; object-fit: contain; }
+  .ft-col h2 { margin-bottom: 16px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ft-accent); }
+  .ft-col li + li { margin-top: 10px; }
+  /* Gold underline grows from the left on hover. */
+  .ft-link { background: linear-gradient(var(--ft-accent), var(--ft-accent)) 0 100% / 0 1px no-repeat; transition: background-size 0.3s var(--ease), color 0.2s; }
+  .ft-link:hover { color: var(--ft-ink); background-size: 100% 1px; }
+
+  /* ----------------------------------------------------------- link bands */
+  .ft-band { padding-block: 28px; border-top: 1px solid var(--ft-line); }
+  .ft-band > h2 { margin-bottom: 14px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ft-accent); }
+  .ft-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ft-chips a {
+    padding: 6px 14px; border: 1px solid var(--ft-line); border-radius: 999px;
+    background: var(--ft-card); font-size: 13px;
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  }
+  .ft-chips a:hover { border-color: var(--ft-accent); color: var(--ft-ink); background: rgba(212, 175, 55, 0.1); }
+  .ft-chips--ext a::after { content: " \2197"; color: var(--ft-faint); }
+
+  .ft-docs { display: grid; gap: 8px; }
+  @media (min-width: 640px) { .ft-docs { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .ft-docs { grid-template-columns: repeat(3, 1fr); } }
+  .ft-docs a {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    border: 1px solid var(--ft-line); border-radius: 12px; background: var(--ft-card);
+    transition: border-color 0.2s, transform 0.25s var(--ease), color 0.2s;
+  }
+  .ft-docs a:hover { border-color: var(--ft-accent); color: var(--ft-ink); transform: translateX(3px); }
+  .ft-docs svg { flex: none; width: 18px; height: 18px; color: var(--ft-accent); }
+  .ft-docs span { flex: 1; }
+  .ft-docs small { color: var(--ft-faint); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+
+  .ft-copy { padding-block: 20px; border-top: 1px solid var(--ft-line); color: var(--ft-faint); font-size: 13px; }
+
+  /* ---------------------------------------------------------------- legal */
+  .ft-legal { padding-block: 40px 56px; background: rgba(0, 0, 0, 0.22); font-size: 13px; line-height: 1.7; color: var(--ft-faint); }
+  .ft-legal section + section { margin-top: 36px; }
+  .ft-legal h2 { margin-bottom: 12px; font-size: 16px; }
+  .ft-legal p + p { margin-top: 10px; }
+  .ft-legal a.u { color: var(--ft-muted); text-decoration: underline; text-underline-offset: 3px; }
+  .ft-legal a.u:hover { color: var(--ft-accent); }
+  .ft-legal strong { color: var(--ft-muted); }
+  .ft-more > summary { display: inline-flex; margin-top: 12px; color: var(--ft-accent); font-weight: 700; cursor: pointer; list-style: none; }
+  .ft-more > summary::-webkit-details-marker { display: none; }
+  .ft-more[open] > summary { display: none; }
+
+
+  .ft-faq { border-top: 1px solid var(--ft-line); }
+  .ft-faq details { border-bottom: 1px solid var(--ft-line); }
+  .ft-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; cursor: pointer; list-style: none; }
+  .ft-faq summary::-webkit-details-marker { display: none; }
+  .ft-faq summary h2 { margin: 0; font-size: 15px; }
+  .ft-faq summary::after { content: "+"; flex: none; color: var(--ft-accent); font-size: 22px; line-height: 1; transition: transform 0.3s var(--ease); }
+  .ft-faq details[open] summary::after { transform: rotate(45deg); }
+  .ft-faq details > div { padding-bottom: 18px; }
+  .ft-faq ul { margin-top: 8px; padding-left: 18px; list-style: disc; }
+
+  .ft-reg { display: grid; gap: 10px; margin-block: 18px; }
+  @media (min-width: 640px) { .ft-reg { grid-template-columns: repeat(3, 1fr); } }
+  .ft-reg div { padding: 16px 18px; border: 1px solid rgba(212, 175, 55, 0.24); border-radius: 14px; background: rgba(212, 175, 55, 0.06); }
+  .ft-reg dt { font-size: 12px; }
+  .ft-reg dd { margin-top: 4px; color: var(--ft-ink); font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+
+  /* Two parts: part 1 carries the regulatory copy inline on the main ground;
+     part 2 (SEO) sits on the darker band. */
+  .ft-legal--reg { padding-block: 32px; background: none; }
+  .ft-seo .ft-band { margin-top: 32px; }
+  .ft-legal .ft-band > h2 { margin-bottom: 14px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ft-accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ft__pi { animation: none; }
+    .ft-social a, .ft-docs a { transition: none; }
+  }
+  @media (max-width: 639px) {
+    .ft__pi { width: 260px; right: -90px; }
+  }
+
+  /* ---------------------------------------------- Figma 242:21690 chrome */
+  .ft { margin-top: 0; border-top: 1px solid var(--ft-line); }
+  .ft__pi { display: none; }
+  .ft-main { border-bottom: 1px solid var(--ft-line); }
+  .ft-brand address, .ft-brand p { font-size: 13px; }
+  .ft-col h2 { padding-bottom: 12px; border-bottom: 1px solid var(--ft-line); color: var(--ft-faint); font-weight: 500; letter-spacing: 0.12em; }
+  .ft-col a { color: var(--ft-ink); }
+  .ft-social a { border-radius: 8px; background: #fff; border-color: var(--ft-line); box-shadow: 0 1px 2px rgba(50, 40, 17, 0.04); }
+  .ft-social a:hover { background: #fff; border-color: var(--ft-accent); }
+  .ft-social img { filter: brightness(0); opacity: 0.85; }
+  .ft-band { border-top: 0; }
+  .ft-band > h2, .ft-legal .ft-band > h2 { color: var(--ft-ink); font-size: 15px; letter-spacing: 0; text-transform: none; }
+  .ft-chips a { border-color: transparent; background: #fff; color: var(--ft-ink); box-shadow: 0 1px 2px rgba(50, 40, 17, 0.05); }
+  .ft-chips a:hover { border-color: var(--ft-accent); background: #fff; color: var(--ft-ink); }
+  .ft-chips--ext a::after { content: none; }
+  .ft-legal { background: var(--ft-band); color: var(--ft-faint); }
+  .ft-legal--reg { background: none; }
+  .ft-legal a.u { color: var(--ft-ink); font-weight: 500; }
+  .ft-legal a.u:hover { color: var(--ft-accent); }
+  .ft-legal strong { color: var(--ft-muted); }
+  .ft-more > summary { color: var(--ft-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .ft-reg div { border-color: var(--ft-line); background: #fff; }
+  .ft-copy { color: var(--ft-ink); font-weight: 700; }
+</style>
+<style>
+  /* Corporate bonds guide (part 2 SEO copy). Sections fold like the About
+     GoldenPi Q&As on footer-landing.html; h4s and tables sit inside each fold. */
+  .ft-guide > h2 { margin-bottom: 10px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+  .ft-guide > p { margin-bottom: 20px; }
+  .ft-faq summary h3 { margin: 0; color: var(--ft-ink); font-size: 16px; font-weight: 500; }
+  .ft-guide h4 { margin: 18px 0 4px; color: var(--ft-ink); font-size: 14px; font-weight: 500; }
+  .ft-guide details > div > p:first-child { margin-top: 0; }
+  .ft-guide-link { margin-left: 4px; color: var(--ft-accent); font-weight: 500; white-space: nowrap; }
+  .ft-guide-link::after { content: " \2192"; }
+  .ft-guide-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .ft-table { overflow-x: auto; margin-block: 14px; border: 1px solid var(--ft-line); border-radius: 12px; background: var(--ft-card); }
+  .ft-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; }
+  .ft-table th, .ft-table td { padding: 10px 14px; border-bottom: 1px solid var(--ft-line); text-align: left; vertical-align: top; }
+  .ft-table tr:last-child > * { border-bottom: 0; }
+  .ft-table thead th { background: var(--ft-band); color: var(--ft-ink); font-weight: 500; }
+  .ft-table tbody th { color: var(--ft-ink); font-weight: 500; }
+  .ft-guide .ft-faq ul { margin-block: 8px; }
+</style>
+<style>
+  /* The light scheme from the GoldenPi Web Design Figma, footer
+     frame 242:21690. Same blocks as footer-taste.html, the dark version; only colour and chrome change. */
+  .ft {
+    --ft-bg: #fcfbfa;          /* Figma "bg ligh" */
+    --ft-band: #f0ece6;        /* lower band, sampled from the frame */
+    --ft-ink: #322811;         /* "darker brown" */
+    --ft-muted: #514834;       /* "brown dark" */
+    --ft-faint: #666666;       /* "subtext" */
+    --ft-line: #e7e3d999;      /* "stroke light" */
+    --ft-card: #ffffff;
+    --ft-accent: #a67c00;      /* "icon" */
+    position: relative;
+    overflow: hidden;
+    margin-top: 72px;
+    background: var(--ft-bg);
+    color: var(--ft-muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .ft a { color: inherit; text-decoration: none; }
+  .ft a:focus-visible, .ft button:focus-visible, .ft summary:focus-visible {
+    outline: 2px solid var(--ft-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .ft h2, .ft h3 { color: var(--ft-ink); font-weight: 700; }
+
+  /* The pi mark the live footer carries, drifting slowly top right. */
+  .ft__pi {
+    position: absolute;
+    top: -40px;
+    right: -60px;
+    width: 420px;
+    pointer-events: none;
+    animation: ft-drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes ft-drift { to { transform: translate(-24px, 28px) rotate(-4deg); } }
+
+  .ft__inner { position: relative; }
+
+  /* ----------------------------------------------------------- main grid */
+  .ft-main { display: grid; gap: 40px 32px; padding-block: 56px 44px; }
+  @media (min-width: 640px) { .ft-main { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .ft-main { grid-template-columns: 1.5fr repeat(4, 1fr); } }
+  .ft-brand address { margin-top: 12px; font-style: normal; }
+  .ft-brand__co { margin-top: 20px; color: var(--ft-ink); font-weight: 700; }
+  .ft-brand__tel a { color: var(--ft-ink); font-weight: 700; }
+  .ft-social { display: flex; gap: 10px; margin-top: 22px; }
+  .ft-social a {
+    display: grid; place-items: center; width: 40px; height: 40px;
+    border: 1px solid var(--ft-line); border-radius: 50%;
+    transition: transform 0.25s var(--ease), background-color 0.25s, border-color 0.25s;
+  }
+  .ft-social a:hover { transform: translateY(-3px); background: rgba(212, 175, 55, 0.16); border-color: var(--ft-accent); }
+  .ft-social img { width: 16px; height: 16px; object-fit: contain; }
+  .ft-col h2 { margin-bottom: 16px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ft-accent); }
+  .ft-col li + li { margin-top: 10px; }
+  /* Gold underline grows from the left on hover. */
+  .ft-link { background: linear-gradient(var(--ft-accent), var(--ft-accent)) 0 100% / 0 1px no-repeat; transition: background-size 0.3s var(--ease), color 0.2s; }
+  .ft-link:hover { color: var(--ft-ink); background-size: 100% 1px; }
+
+  /* ----------------------------------------------------------- link bands */
+  .ft-band { padding-block: 28px; border-top: 1px solid var(--ft-line); }
+  .ft-band > h2 { margin-bottom: 14px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ft-accent); }
+  .ft-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ft-chips a {
+    padding: 6px 14px; border: 1px solid var(--ft-line); border-radius: 999px;
+    background: var(--ft-card); font-size: 13px;
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  }
+  .ft-chips a:hover { border-color: var(--ft-accent); color: var(--ft-ink); background: rgba(212, 175, 55, 0.1); }
+  .ft-chips--ext a::after { content: " \2197"; color: var(--ft-faint); }
+
+  .ft-docs { display: grid; gap: 8px; }
+  @media (min-width: 640px) { .ft-docs { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .ft-docs { grid-template-columns: repeat(3, 1fr); } }
+  .ft-docs a {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    border: 1px solid var(--ft-line); border-radius: 12px; background: var(--ft-card);
+    transition: border-color 0.2s, transform 0.25s var(--ease), color 0.2s;
+  }
+  .ft-docs a:hover { border-color: var(--ft-accent); color: var(--ft-ink); transform: translateX(3px); }
+  .ft-docs svg { flex: none; width: 18px; height: 18px; color: var(--ft-accent); }
+  .ft-docs span { flex: 1; }
+  .ft-docs small { color: var(--ft-faint); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+
+  .ft-copy { padding-block: 20px; border-top: 1px solid var(--ft-line); color: var(--ft-faint); font-size: 13px; }
+
+  /* ---------------------------------------------------------------- legal */
+  .ft-legal { padding-block: 40px 56px; background: rgba(0, 0, 0, 0.22); font-size: 13px; line-height: 1.7; color: var(--ft-faint); }
+  .ft-legal section + section { margin-top: 36px; }
+  .ft-legal h2 { margin-bottom: 12px; font-size: 16px; }
+  .ft-legal p + p { margin-top: 10px; }
+  .ft-legal a.u { color: var(--ft-muted); text-decoration: underline; text-underline-offset: 3px; }
+  .ft-legal a.u:hover { color: var(--ft-accent); }
+  .ft-legal strong { color: var(--ft-muted); }
+  .ft-more > summary { display: inline-flex; margin-top: 12px; color: var(--ft-accent); font-weight: 700; cursor: pointer; list-style: none; }
+  .ft-more > summary::-webkit-details-marker { display: none; }
+  .ft-more[open] > summary { display: none; }
+
+
+  .ft-faq { border-top: 1px solid var(--ft-line); }
+  .ft-faq details { border-bottom: 1px solid var(--ft-line); }
+  .ft-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; cursor: pointer; list-style: none; }
+  .ft-faq summary::-webkit-details-marker { display: none; }
+  .ft-faq summary h2 { margin: 0; font-size: 15px; }
+  .ft-faq summary::after { content: "+"; flex: none; color: var(--ft-accent); font-size: 22px; line-height: 1; transition: transform 0.3s var(--ease); }
+  .ft-faq details[open] summary::after { transform: rotate(45deg); }
+  .ft-faq details > div { padding-bottom: 18px; }
+  .ft-faq ul { margin-top: 8px; padding-left: 18px; list-style: disc; }
+
+  .ft-reg { display: grid; gap: 10px; margin-block: 18px; }
+  @media (min-width: 640px) { .ft-reg { grid-template-columns: repeat(3, 1fr); } }
+  .ft-reg div { padding: 16px 18px; border: 1px solid rgba(212, 175, 55, 0.24); border-radius: 14px; background: rgba(212, 175, 55, 0.06); }
+  .ft-reg dt { font-size: 12px; }
+  .ft-reg dd { margin-top: 4px; color: var(--ft-ink); font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+
+  /* Two parts: part 1 carries the regulatory copy inline on the main ground;
+     part 2 (SEO) sits on the darker band. */
+  .ft-legal--reg { padding-block: 32px; background: none; }
+  .ft-seo .ft-band { margin-top: 32px; }
+  .ft-legal .ft-band > h2 { margin-bottom: 14px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ft-accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ft__pi { animation: none; }
+    .ft-social a, .ft-docs a { transition: none; }
+  }
+  @media (max-width: 639px) {
+    .ft__pi { width: 260px; right: -90px; }
+  }
+
+  /* ---------------------------------------------- Figma 242:21690 chrome */
+  .ft { margin-top: 0; border-top: 1px solid var(--ft-line); }
+  .ft__pi { display: none; }
+  .ft-main { border-bottom: 1px solid var(--ft-line); }
+  .ft-brand address, .ft-brand p { font-size: 13px; }
+  .ft-col h2 { padding-bottom: 12px; border-bottom: 1px solid var(--ft-line); color: var(--ft-faint); font-weight: 500; letter-spacing: 0.12em; }
+  .ft-col a { color: var(--ft-ink); }
+  .ft-social a { border-radius: 8px; background: #fff; border-color: var(--ft-line); box-shadow: 0 1px 2px rgba(50, 40, 17, 0.04); }
+  .ft-social a:hover { background: #fff; border-color: var(--ft-accent); }
+  .ft-social img { filter: brightness(0); opacity: 0.85; }
+  .ft-band { border-top: 0; }
+  .ft-band > h2, .ft-legal .ft-band > h2 { color: var(--ft-ink); font-size: 15px; letter-spacing: 0; text-transform: none; }
+  .ft-chips a { border-color: transparent; background: #fff; color: var(--ft-ink); box-shadow: 0 1px 2px rgba(50, 40, 17, 0.05); }
+  .ft-chips a:hover { border-color: var(--ft-accent); background: #fff; color: var(--ft-ink); }
+  .ft-chips--ext a::after { content: none; }
+  .ft-legal { background: var(--ft-band); color: var(--ft-faint); }
+  .ft-legal--reg { background: none; }
+  .ft-legal a.u { color: var(--ft-ink); font-weight: 500; }
+  .ft-legal a.u:hover { color: var(--ft-accent); }
+  .ft-legal strong { color: var(--ft-muted); }
+  .ft-more > summary { color: var(--ft-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .ft-reg div { border-color: var(--ft-line); background: #fff; }
+  .ft-copy { color: var(--ft-ink); font-weight: 700; }
+</style>
+<!-- ggn-footer: /styles; pages/_build.py -->
+</head>
+<body>
+<!-- type: software (fintech: a bond and FD platform), site-kind software
+     deal: hero collage (art = the night forest photograph with snowfall; the Deal of the Day card on it),
+       nav and footer = GoldenPi's released navbar and logged-in footer (user, 2026-12-10, in place of a dealt
+       nav, close and footer), rhythm surface-pairs (#offers on --p-surface), buttons arrow, mark = GoldenPi's logo
+     palette: GoldenPi's own black, champagne gold and cream through start.mjs brand (the client's colours,
+       sections.md 4 Look); type: Satoshi (the brand's face) in place of the dealt Manrope
+     effect: a canvas snowfall in the hero frame (page script: the kit has no snow; pause button, still
+       under reduced motion and off screen)
+     moments: line-carries-colour on #offers (the one ground change on the page) -->
+
+<a class="gp-skip" href="#main-content">Skip to main content</a>
+<div class="nb-slot">
+<header class="nb nb--dark nb--plain nb--micons" data-v="plain-dark-login">
+  <div class="gp-shell nb__inner">
+    <a class="nb__logo" href="user-explore-app7.html"><img src="../assets/img/goldenpi-logo-white.svg" alt="GoldenPi" width="132" height="30"></a>
+    <nav class="nb__nav" aria-label="Primary">
+        <a class="nb__link" href="user-explore-app7.html"><span class="nb-ic" style="--i: url(../assets/img/header-nav-bonds.svg)" aria-hidden="true"></span><span>Bonds</span></a>
+        <a class="nb__link" href="user-fixed-deposits-app2.html"><span class="nb-ic" style="--i: url(../assets/img/header-nav-fd.svg)" aria-hidden="true"></span><span>FD</span></a>
+        <a class="nb__link is-current" href="bond-utsav5.html" aria-current="page"><img class="nb-ic" src="../assets/img/header-nav-bond-utsav.svg" alt=""><span>Bond Utsav</span></a>
+        <a class="nb__link" href="refer-and-earn.html"><span class="nb-ic" style="--i: url(../assets/img/header-nav-ref-earn.svg)" aria-hidden="true"></span><span>Refer &amp; Earn</span></a>
+        <a class="nb__link nb__link--m" href="portfolio.html"><span class="nb-ic" style="--i: url(../assets/img/header-nav-portfolio.svg)" aria-hidden="true"></span><span>Portfolio</span></a>
+    </nav>
+    <div class="nb__search"><span class="nb-ic" style="--i: url(../assets/img/header-search.svg)" aria-hidden="true"></span><span>Search for bonds, FD or IPO</span></div>
+    <div class="nb__actions">
+      <button type="button" class="nb__btn nb__search-btn" aria-label="Search"><span class="nb-ic" style="--i: url(../assets/img/header-search.svg)" aria-hidden="true"></span></button>
+      <button type="button" class="nb__btn" aria-label="Notifications"><span class="nb-ic" style="--i: url(../assets/img/notify-bell.svg)" aria-hidden="true"></span></button>
+      <a class="nb__pill" href="portfolio.html"><span>Portfolio</span></a>
+      <!-- DATA: the account holder's initials. -->
+      <button type="button" class="nb__avatar" aria-label="Account menu">IN</button>
+    </div>
+  </div>
+</header>
+</div>
+
+<main id="main-content">
+
+  <section class="hero hero--collage" id="hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero-notice">GoldenPi Bond Utsav is Back!</p>
+        <h1 id="hero-h">Bond Utsav</h1>
+        <p class="hero__lead">Discover a special collection of fixed return*<br><b>Starts ₹10k and earn up to <em>14%</em></b></p>
+        <div class="btn-row"><a class="btn btn--primary" id="hero-invest" href="https://goldenpi.com/bonds/earlysalary-services-bonds/INE01YL07466">Invest Now<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+      <div class="hero__art span-6 start-7">
+        <!-- STAND-IN: night forest under snow (Wikimedia Commons); GoldenPi's own winter key art goes here -->
+        <img class="frame__img" src="../assets/img/winter/photo-f64832548-1000.jpg" srcset="../assets/img/winter/photo-f64832548-640.jpg 640w, ../assets/img/winter/photo-f64832548-1000.jpg 1000w" sizes="(max-width: 1023px) 100vw, 628px" width="1000" height="1148" alt="Snow-laden pine trees under a starry night sky" fetchpriority="high" data-source="stand-in" data-subject="snowy pine forest at night">
+        <canvas class="bu-snow" aria-hidden="true"></canvas>
+        <!-- DATA: Deal of the Day, from the snapshot. -->
+        <!-- GEN:hero-deal -->
+          <article class="bu-deal" aria-labelledby="bu-deal-h">
+            <p class="bu-deal__tag" id="bu-deal-h">Deal of the Day</p>
+            <div class="bu-deal__id"><img src="../assets/img/GPID103532.EARLYSALARY-SERVICES-PRIVATE-LIMITED-2x.png" alt="" width="44" height="44"><p>EarlySalary (Fibe)</p></div>
+            <p class="bu-deal__rate"><b>11.15%</b> <span>p.a.</span></p>
+            <dl class="bu-deal__facts"><div><dt>Tenure</dt><dd>30M</dd></div><div><dt>Payout</dt><dd>Yearly</dd></div><div><dt>Rating</dt><dd>A+</dd></div></dl>
+          </article>        <!-- /GEN:hero-deal -->
+        <button class="loop-pause" type="button" aria-pressed="false" aria-label="Pause snowfall"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg></button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section ground-surface" id="offers" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="offers-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="offers-h">Bond Utsav offers</h2></div>
+      <ul class="grid bu-offers">
+        <li class="span-3">
+          <div class="frame frame--photo"><img class="frame__img" src="../assets/img/winter/photo-f89273228-604.jpg" width="604" height="1006" alt="Warm string lights glowing among pine needles" loading="lazy" data-source="stand-in" data-subject="lights on a pine tree"></div>
+          <h3>Bond Carnival</h3><p>40+ Bonds up to 14% yield</p>
+        </li>
+        <li class="span-3">
+          <div class="frame frame--photo"><img class="frame__img" src="../assets/img/winter/photo-f107273570-604.jpg" width="604" height="1006" alt="Rising stacks of silver coins" loading="lazy" data-source="stand-in" data-subject="silver coins"></div>
+          <h3>FD Bonanza</h3><p>Get a silver coin on 1st FD booked via App</p>
+        </li>
+        <li class="span-3">
+          <div class="frame frame--photo"><img class="frame__img" src="../assets/img/winter/photo-f6218138-604.jpg" width="604" height="1006" alt="A gold bauble hanging on a lit tree" loading="lazy" data-source="stand-in" data-subject="gold Christmas bauble"></div>
+          <h3>Daily Jackpot</h3><p>1 new limited edition deal daily at 9:15AM</p>
+        </li>
+        <li class="span-3">
+          <div class="frame frame--photo"><img class="frame__img" src="../assets/img/winter/photo-f75359798-604.jpg" width="604" height="1006" alt="A white ribbon tied on a wrapped present" loading="lazy" data-source="stand-in" data-subject="wrapped gift"></div>
+          <h3>Referral Dhamaka</h3><p>Invite and celebrate with your friends</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section g2" id="popular" aria-labelledby="popular-h">
+    <div class="wrap">
+      <!-- DATA: the Most Popular rail, 10 bonds, snapshot 2026-12-10; five a screen -->
+      <div class="group">
+        <div class="section-head"><h2 id="popular-h">Most Popular in Bond Utsav</h2></div>
+        <ul class="bu-cards">
+        <!-- GEN:popular-1 -->
+          <li><a class="card bu-card" href="https://goldenpi.com/bonds/akara-capital-advisors-bonds/INE08XP07555">
+            <div class="bu-card__id"><img src="../assets/img/GPID102720.AKARA-CAPITAL-ADVISORS-PRIVATE-LIMITED-2x.png" alt="" width="40" height="40" loading="lazy"><div><h3>Akara</h3><p class="bu-card__sold">72.99% Sold</p></div></div>
+            <p class="bu-card__rate"><b>13.50</b><span>% p.a.</span> <s>13.23%</s></p>
+            <ul class="bu-card__tags"><li>Strong Promoters</li><li>Marquee Investors</li></ul>
+            <dl class="bu-card__facts"><div><dt>Tenure</dt><dd>22M</dd></div><div><dt>Payout</dt><dd>Monthly</dd></div><div><dt>Rating</dt><dd>BBB+</dd></div></dl>
+            <p class="bu-card__note">Marquee Equity Global Investors Tencent, Blowfish</p>
+          </a></li>
+          <li><a class="card bu-card" href="https://goldenpi.com/bonds/neogrowth-credit-bonds/INE814O07667">
+            <div class="bu-card__id"><img src="../assets/img/GPID104095.Neogrowth-new-logo-1-.jpg" alt="" width="40" height="40" loading="lazy"><div><h3>NeoGrowth</h3><p class="bu-card__sold">51.47% Sold</p></div></div>
+            <p class="bu-card__rate"><b>13.40</b><span>% p.a.</span> <s>13.15%</s></p>
+            <ul class="bu-card__tags"><li>High Yield</li><li>Strong Investor</li></ul>
+            <dl class="bu-card__facts"><div><dt>Tenure</dt><dd>20M</dd></div><div><dt>Payout</dt><dd>Quarterly</dd></div><div><dt>Rating</dt><dd>BBB</dd></div></dl>
+            <p class="bu-card__note">Equity Investors: Omidyar Network &amp; IIFL Venture</p>
+          </a></li>
+          <li><a class="card bu-card" href="https://goldenpi.com/bonds/best-capital-services-bonds/INE04UP07246">
+            <div class="bu-card__id"><img src="../assets/img/GPID107347.Best-Capital.png" alt="" width="40" height="40" loading="lazy"><div><h3>Best Capital</h3><p class="bu-card__sold">94.81% Sold</p></div></div>
+            <p class="bu-card__rate"><b>13.25</b><span>% p.a.</span> <s>12.98%</s></p>
+            <ul class="bu-card__tags"><li>High Yield</li><li>Strong Capital</li></ul>
+            <dl class="bu-card__facts"><div><dt>Tenure</dt><dd>34M</dd></div><div><dt>Payout</dt><dd>Monthly</dd></div><div><dt>Rating</dt><dd>BBB</dd></div></dl>
+            <p class="bu-card__note">Trusted NBFC For MSMEs And Vehicles</p>
+          </a></li>
+          <li><a class="card bu-card" href="https://goldenpi.com/bonds/lucina-land-development-bonds/INE0JZO07040">
+            <div class="bu-card__id"><img src="../assets/img/GPID101209.LUCINA-LAND-DEVELOPMENT-LIMITED-2x.png" alt="" width="40" height="40" loading="lazy"><div><h3>Lucina</h3><p class="bu-card__sold">38.67% Sold</p></div></div>
+            <p class="bu-card__rate"><b>12.30</b><span>% p.a.</span> <s>12.00%</s></p>
+            <ul class="bu-card__tags"><li>Strong Promoters</li><li>Strong Capitalisation</li></ul>
+            <dl class="bu-card__facts"><div><dt>Tenure</dt><dd>26M</dd></div><div><dt>Payout</dt><dd>Monthly</dd></div><div><dt>Rating</dt><dd>A-</dd></div></dl>
+            <p class="bu-card__note">Part of ₹50K Cr+ Market Cap Embassy Group</p>
+          </a></li>
+          <li><a class="card bu-card" href="https://goldenpi.com/bonds/tapir-constructions-bonds/INE00DJ07052">
+            <div class="bu-card__id"><img src="../assets/img/GPID103646.Tapir-Constructions-Limited-2x.png" alt="" width="40" height="40" loading="lazy"><div><h3>Tapir</h3><p class="bu-card__sold">95.65% Sold</p></div></div>
+            <p class="bu-card__rate"><b>12.25</b><span>% p.a.</span> <s>11.98%</s></p>
+            <ul class="bu-card__tags"><li>Corporate Guaranteed</li><li>Strong Capitalisation</li></ul>
+            <dl class="bu-card__facts"><div><dt>Tenure</dt><dd>40M</dd></div><div><dt>Payout</dt><dd>Monthly</dd></div><div><dt>Rating</dt><dd>A-</dd></div></dl>
+            <p class="bu-card__note">Part of ₹50K Cr+ Market Cap Embassy Group</p>
+          </a></li>        <!-- /GEN:popular-1 -->
+        </ul>
+      </div>
+      <div class="group">
+        <ul class="bu-cards">
+        <!-- GEN:popular-2 -->
+          <li><a class="card bu-card" href="https://goldenpi.com/bonds/mahaveer-finance-bonds/INE911L07154">
+            <div class="bu-card__id"><img src="../assets/img/GPID107034.mahaveer_finance_india_ltd_logo.jpg" alt="" width="40" height="40" loading="lazy"><div><h3>Mahaveer</h3><p class="bu-card__sold">91.46% Sold</p></div></div>
+            <p class="bu-card__rate"><b>12.00</b><span>% p.a.</span> <s>11.73%</s></p>
+            <ul class="bu-card__tags"><li>Strong Capitalisation</li><li>Marquee Investors</li></ul>
+            <dl class="bu-card__facts"><div><dt>Tenure</dt><dd>36M</dd></div><div><dt>Payout</dt><dd>Quarterly</dd></div><div><dt>Rating</dt><dd>BBB+</dd></div></dl>
+            <p class="bu-card__note">40+ years of Financing expertise &amp; Strong Capital base</p>
+          </a></li>
+          <li><a class="card bu-card" href="https://goldenpi.com/bonds/progfin-bonds/INE0MYJ07211">
+            <div class="bu-card__id"><img src="../assets/img/GPID106590.PROGFIN-PRIVATE-LIMITED-2x.png" alt="" width="40" height="40" loading="lazy"><div><h3>Progfin</h3><p class="bu-card__sold">65.11% Sold</p></div></div>
+            <p class="bu-card__rate"><b>11.65</b><span>% p.a.</span> <s>11.50%</s></p>
+            <ul class="bu-card__tags"><li>Marquee Investors</li><li>Strong Capitalisation</li></ul>
+            <dl class="bu-card__facts"><div><dt>Tenure</dt><dd>16M</dd></div><div><dt>Payout</dt><dd>Monthly</dd></div><div><dt>Rating</dt><dd>BBB+</dd></div></dl>
+            <p class="bu-card__note">Strong Presence in the Financial Services Sector</p>
+          </a></li>
+          <li><a class="card bu-card" href="https://goldenpi.com/bonds/satin-finserv-bonds/INE03K307231">
+            <div class="bu-card__id"><img src="../assets/img/GPID103817.Screenshot-2024-08-08-165240_11zon.jpg" alt="" width="40" height="40" loading="lazy"><div><h3>Satin Finserv</h3><p class="bu-card__sold">11.56% Sold</p></div></div>
+            <p class="bu-card__rate"><b>11.65</b><span>% p.a.</span> <s>11.48%</s></p>
+            <ul class="bu-card__tags"><li>Equity Listed</li><li>Strong Capitalisation</li></ul>
+            <dl class="bu-card__facts"><div><dt>Tenure</dt><dd>30M</dd></div><div><dt>Payout</dt><dd>Quarterly</dd></div><div><dt>Rating</dt><dd>A-</dd></div></dl>
+            <p class="bu-card__note">Emerging MSME focused NBFC backed by Satin Group</p>
+          </a></li>
+          <li><a class="card bu-card" href="https://goldenpi.com/bonds/unigold-finance-bonds/INE0O7U07046">
+            <div class="bu-card__id"><img src="../assets/img/GPID106987.Unigold_3020105861.png" alt="" width="40" height="40" loading="lazy"><div><h3>Unigold</h3><p class="bu-card__sold">90.67% Sold</p></div></div>
+            <p class="bu-card__rate"><b>11.55</b><span>% p.a.</span> <s>11.30%</s></p>
+            <ul class="bu-card__tags"><li>Gold Backed</li><li>Strong Capitalisation</li></ul>
+            <dl class="bu-card__facts"><div><dt>Tenure</dt><dd>16M</dd></div><div><dt>Payout</dt><dd>Monthly</dd></div><div><dt>Rating</dt><dd>BBB</dd></div></dl>
+            <p class="bu-card__note">Fast Growing Gold Loan Lender</p>
+          </a></li>
+          <li><a class="card bu-card" href="https://goldenpi.com/bonds/keertana-finserv-bonds/INE0NES07287">
+            <div class="bu-card__id"><img src="../assets/img/GPID102688.keertanafin_logo.jpg.jpeg" alt="" width="40" height="40" loading="lazy"><div><h3>Keertana</h3><p class="bu-card__sold">67.56% Sold</p></div></div>
+            <p class="bu-card__rate"><b>11.50</b><span>% p.a.</span> <s>11.25%</s></p>
+            <ul class="bu-card__tags"><li>Gold Backed</li><li>Strong Promoters</li></ul>
+            <dl class="bu-card__facts"><div><dt>Tenure</dt><dd>11M</dd></div><div><dt>Payout</dt><dd>Monthly</dd></div><div><dt>Rating</dt><dd>BBB+</dd></div></dl>
+            <p class="bu-card__note">Fast Growing Gold Lender</p>
+          </a></li>        <!-- /GEN:popular-2 -->
+        </ul>
+        <!-- STAND-IN: a winter night photograph (Wikimedia Commons); GoldenPi's own campaign art goes here -->
+        <div class="frame frame--photo bu-strip" aria-hidden="true"><img class="frame__img" src="../assets/img/winter/photo-f46980528-1152.jpg" srcset="../assets/img/winter/photo-f46980528-1152.jpg 1152w, ../assets/img/winter/photo-f46980528-1800.jpg 1800w" sizes="(max-width: 1279px) 100vw, 1280px" width="1800" height="469" alt="" loading="lazy" data-source="stand-in" data-subject="snowy forest and cottage at night"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="new" aria-labelledby="new-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="new-h">Newly Launched</h2></div>
+      <!-- DATA: the Newly Launched rail, 3 bonds, snapshot 2026-12-10. -->
+      <ul class="bu-cards">
+        <!-- GEN:new -->
+          <li><a class="card bu-card" href="https://goldenpi.com/bonds/dishman-carbogen-amcis-bonds/INE385W07075">
+            <div class="bu-card__id"><img src="../assets/img/GPID104220.dishman_carbogen_amcis_logo_under_80kb.png" alt="" width="40" height="40" loading="lazy"><div><h3>Dishman</h3><p class="bu-card__sold">91.59% Sold</p></div></div>
+            <p class="bu-card__rate"><b>11.40</b><span>% p.a.</span> <s>11.13%</s></p>
+            <ul class="bu-card__tags"><li>High Rated</li><li>Strong Capitalisation</li></ul>
+            <dl class="bu-card__facts"><div><dt>Tenure</dt><dd>8M</dd></div><div><dt>Payout</dt><dd>Quarterly</dd></div><div><dt>Rating</dt><dd>A</dd></div></dl>
+            <p class="bu-card__note">Listed Entity with ₹2,700 Cr+ Market Cap</p>
+          </a></li>
+          <li><a class="card bu-card" href="https://goldenpi.com/bonds/muthoot-mcred-bonds/INE101Q07CC3">
+            <div class="bu-card__id"><img src="../assets/img/GPID103446.MUTHOOTTU-MINI-FINANCIERS-LTD-2x.png" alt="" width="40" height="40" loading="lazy"><div><h3>Muthoot Mcred</h3><p class="bu-card__sold">73.25% Sold</p></div></div>
+            <p class="bu-card__rate"><b>10.70</b><span>% p.a.</span> <s>10.50%</s></p>
+            <ul class="bu-card__tags"><li>Strong Promoter</li><li>Gold Backed</li></ul>
+            <dl class="bu-card__facts"><div><dt>Tenure</dt><dd>35M</dd></div><div><dt>Payout</dt><dd>Monthly</dd></div><div><dt>Rating</dt><dd>A</dd></div></dl>
+            <p class="bu-card__note">100% Promoter Owned &amp; Gold backed</p>
+          </a></li>
+          <li><a class="card bu-card" href="https://goldenpi.com/bonds/smc-global-securities-bonds/INE103C07231">
+            <div class="bu-card__id"><img src="../assets/img/GPID104212.SMC-GLOBAL-SECURITIES-LIMITED.png" alt="" width="40" height="40" loading="lazy"><div><h3>SMC Global</h3><p class="bu-card__sold">24.98% Sold</p></div></div>
+            <p class="bu-card__rate"><b>10.25</b><span>% p.a.</span> <s>10.00%</s></p>
+            <ul class="bu-card__tags"><li>High Rated</li><li>Strong Capitalisation</li></ul>
+            <dl class="bu-card__facts"><div><dt>Tenure</dt><dd>59M</dd></div><div><dt>Payout</dt><dd>Monthly</dd></div><div><dt>Rating</dt><dd>A</dd></div></dl>
+            <p class="bu-card__note">Equity listed with a market cap of 2100+ Cr</p>
+          </a></li>        <!-- /GEN:new -->
+        <li aria-hidden="true"><div class="frame frame--photo"><img class="frame__img" src="../assets/img/winter/photo-f29876407-500.jpg" srcset="../assets/img/winter/photo-f29876407-500.jpg 500w, ../assets/img/winter/photo-f29876407-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 22vw" width="960" height="1433" alt="" loading="lazy" data-source="stand-in" data-subject="winter forest under a moon"></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="categories" aria-labelledby="categories-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="categories-h">Choose Your Category</h2></div>
+      <!-- DATA: the ten categories. Only All Bonds is server-rendered; the other nine lists load in the
+           browser on goldenpi.com and were not captured (curl only, 2026-12-10), so their pills are shown
+           disabled. Wire each pill to its category's list. -->
+      <div class="bu-pills" aria-label="Choose Your Category">
+        <!-- GEN:category-pills -->
+          <span class="bu-pill is-on" aria-current="true">All Bonds</span>
+          <span class="bu-pill" aria-disabled="true">High Yield</span>
+          <span class="bu-pill" aria-disabled="true">Highly Rated</span>
+          <span class="bu-pill" aria-disabled="true">Short Term</span>
+          <span class="bu-pill" aria-disabled="true">Gold Backed</span>
+          <span class="bu-pill" aria-disabled="true">Monthly Payout</span>
+          <span class="bu-pill" aria-disabled="true">Under 30K</span>
+          <span class="bu-pill" aria-disabled="true">NBFC Bonds</span>
+          <span class="bu-pill" aria-disabled="true">Newly Launched</span>
+          <span class="bu-pill" aria-disabled="true">Non NBFC Bonds</span>        <!-- /GEN:category-pills -->
+      </div>
+      <ul class="bu-rows" aria-label="All Bonds">
+        <!-- GEN:category -->
+          <li><a class="bu-row" href="https://goldenpi.com/bonds/akara-capital-advisors-bonds/INE08XP07555">
+            <span class="bu-row__id"><img src="../assets/img/GPID102720.AKARA-CAPITAL-ADVISORS-PRIVATE-LIMITED-2x.png" alt="" width="32" height="32" loading="lazy"><b>Akara</b></span>
+            <span class="bu-row__rate"><b>13.50% p.a.</b> <s>13.23%</s></span>
+            <span><span class="bu-row__k">Tenure</span> 22M</span>
+            <span><span class="bu-row__k">Payout</span> Monthly</span>
+            <span><span class="bu-row__k">Rating</span> BBB+</span>
+            <span class="bu-row__sold">72.99% Sold</span>
+          </a></li>
+          <li><a class="bu-row" href="https://goldenpi.com/bonds/neogrowth-credit-bonds/INE814O07667">
+            <span class="bu-row__id"><img src="../assets/img/GPID104095.Neogrowth-new-logo-1-.jpg" alt="" width="32" height="32" loading="lazy"><b>NeoGrowth</b></span>
+            <span class="bu-row__rate"><b>13.40% p.a.</b> <s>13.15%</s></span>
+            <span><span class="bu-row__k">Tenure</span> 20M</span>
+            <span><span class="bu-row__k">Payout</span> Quarterly</span>
+            <span><span class="bu-row__k">Rating</span> BBB</span>
+            <span class="bu-row__sold">51.47% Sold</span>
+          </a></li>
+          <li><a class="bu-row" href="https://goldenpi.com/bonds/best-capital-services-bonds/INE04UP07246">
+            <span class="bu-row__id"><img src="../assets/img/GPID107347.Best-Capital.png" alt="" width="32" height="32" loading="lazy"><b>Best Capital</b></span>
+            <span class="bu-row__rate"><b>13.25% p.a.</b> <s>12.98%</s></span>
+            <span><span class="bu-row__k">Tenure</span> 34M</span>
+            <span><span class="bu-row__k">Payout</span> Monthly</span>
+            <span><span class="bu-row__k">Rating</span> BBB</span>
+            <span class="bu-row__sold">94.81% Sold</span>
+          </a></li>
+          <li><a class="bu-row" href="https://goldenpi.com/bonds/lucina-land-development-bonds/INE0JZO07040">
+            <span class="bu-row__id"><img src="../assets/img/GPID101209.LUCINA-LAND-DEVELOPMENT-LIMITED-2x.png" alt="" width="32" height="32" loading="lazy"><b>Lucina</b></span>
+            <span class="bu-row__rate"><b>12.30% p.a.</b> <s>12.00%</s></span>
+            <span><span class="bu-row__k">Tenure</span> 26M</span>
+            <span><span class="bu-row__k">Payout</span> Monthly</span>
+            <span><span class="bu-row__k">Rating</span> A-</span>
+            <span class="bu-row__sold">38.67% Sold</span>
+          </a></li>
+          <li><a class="bu-row" href="https://goldenpi.com/bonds/tapir-constructions-bonds/INE00DJ07052">
+            <span class="bu-row__id"><img src="../assets/img/GPID103646.Tapir-Constructions-Limited-2x.png" alt="" width="32" height="32" loading="lazy"><b>Tapir</b></span>
+            <span class="bu-row__rate"><b>12.25% p.a.</b> <s>11.98%</s></span>
+            <span><span class="bu-row__k">Tenure</span> 40M</span>
+            <span><span class="bu-row__k">Payout</span> Monthly</span>
+            <span><span class="bu-row__k">Rating</span> A-</span>
+            <span class="bu-row__sold">95.65% Sold</span>
+          </a></li>
+          <li><a class="bu-row" href="https://goldenpi.com/bonds/mahaveer-finance-bonds/INE911L07154">
+            <span class="bu-row__id"><img src="../assets/img/GPID107034.mahaveer_finance_india_ltd_logo.jpg" alt="" width="32" height="32" loading="lazy"><b>Mahaveer</b></span>
+            <span class="bu-row__rate"><b>12.00% p.a.</b> <s>11.73%</s></span>
+            <span><span class="bu-row__k">Tenure</span> 36M</span>
+            <span><span class="bu-row__k">Payout</span> Quarterly</span>
+            <span><span class="bu-row__k">Rating</span> BBB+</span>
+            <span class="bu-row__sold">91.46% Sold</span>
+          </a></li>
+          <li><a class="bu-row" href="https://goldenpi.com/bonds/progfin-bonds/INE0MYJ07211">
+            <span class="bu-row__id"><img src="../assets/img/GPID106590.PROGFIN-PRIVATE-LIMITED-2x.png" alt="" width="32" height="32" loading="lazy"><b>Progfin</b></span>
+            <span class="bu-row__rate"><b>11.65% p.a.</b> <s>11.50%</s></span>
+            <span><span class="bu-row__k">Tenure</span> 16M</span>
+            <span><span class="bu-row__k">Payout</span> Monthly</span>
+            <span><span class="bu-row__k">Rating</span> BBB+</span>
+            <span class="bu-row__sold">65.11% Sold</span>
+          </a></li>
+          <li><a class="bu-row" href="https://goldenpi.com/bonds/satin-finserv-bonds/INE03K307231">
+            <span class="bu-row__id"><img src="../assets/img/GPID103817.Screenshot-2024-08-08-165240_11zon.jpg" alt="" width="32" height="32" loading="lazy"><b>Satin Finserv</b></span>
+            <span class="bu-row__rate"><b>11.65% p.a.</b> <s>11.48%</s></span>
+            <span><span class="bu-row__k">Tenure</span> 30M</span>
+            <span><span class="bu-row__k">Payout</span> Quarterly</span>
+            <span><span class="bu-row__k">Rating</span> A-</span>
+            <span class="bu-row__sold">11.56% Sold</span>
+          </a></li>
+          <li><a class="bu-row" href="https://goldenpi.com/bonds/unigold-finance-bonds/INE0O7U07046">
+            <span class="bu-row__id"><img src="../assets/img/GPID106987.Unigold_3020105861.png" alt="" width="32" height="32" loading="lazy"><b>Unigold</b></span>
+            <span class="bu-row__rate"><b>11.55% p.a.</b> <s>11.30%</s></span>
+            <span><span class="bu-row__k">Tenure</span> 16M</span>
+            <span><span class="bu-row__k">Payout</span> Monthly</span>
+            <span><span class="bu-row__k">Rating</span> BBB</span>
+            <span class="bu-row__sold">90.67% Sold</span>
+          </a></li>
+          <li><a class="bu-row" href="https://goldenpi.com/bonds/keertana-finserv-bonds/INE0NES07287">
+            <span class="bu-row__id"><img src="../assets/img/GPID102688.keertanafin_logo.jpg.jpeg" alt="" width="32" height="32" loading="lazy"><b>Keertana</b></span>
+            <span class="bu-row__rate"><b>11.50% p.a.</b> <s>11.25%</s></span>
+            <span><span class="bu-row__k">Tenure</span> 11M</span>
+            <span><span class="bu-row__k">Payout</span> Monthly</span>
+            <span><span class="bu-row__k">Rating</span> BBB+</span>
+            <span class="bu-row__sold">67.56% Sold</span>
+          </a></li>        <!-- /GEN:category -->
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ft ft--dark ft--black ft--ggn-login" id="footer">
+  <div class="gp-shell ft__inner">
+    <div class="ft-l4">
+      <div class="ft-brand">
+        <img src="../assets/img/goldenpi-logo-white.svg" alt="GoldenPi" width="148" height="44">
+        <p class="ft-brand__co">GoldenPi Securities Pvt Ltd</p>
+        <address>
+          Indiqube Orion, 24th Main, 1st Sector,<br>
+          HSR Layout, Bangalore South,<br>
+          Bangalore, Karnataka - 560102
+        </address>
+        <div class="ft-social">
+          <a href="https://www.facebook.com/goldenpitech" aria-label="GoldenPi on Facebook"><img src="../assets/img/facebook-icon.svg" alt=""></a>
+          <a href="https://twitter.com/GoldenPiTech" aria-label="GoldenPi on X (Twitter)"><img src="../assets/img/twitter-icon.svg" alt=""></a>
+          <a href="https://www.linkedin.com/company/goldenpi/" aria-label="GoldenPi on LinkedIn"><img src="../assets/img/linkdin-icon.svg" alt=""></a>
+          <a href="https://www.instagram.com/goldenpi_/" aria-label="GoldenPi on Instagram"><img src="../assets/img/Instagram-icon.svg" alt=""></a>
+          <a href="https://www.youtube.com/@goldenpi" aria-label="GoldenPi on YouTube"><img src="../assets/img/Youtube-icon.svg" alt=""></a>
+        </div>
+      </div>
+    <!-- COPY: "20 Lac+" is from the brief. goldenpi.com says "18 Lac+ registered users"
+         (content/prod_user_explore.md). Confirm the figure before this ships. -->
+    <!-- DATA: reviews, from the goldenpi.com reviews block. -->
+    <section class="ft-love ft-love--side" aria-labelledby="ft-love-title">
+      <h2 class="ft-love__title" id="ft-love-title">Loved by <span class="ft-love__n" data-count>20<span> Lac+</span></span> Indians</h2>
+      <div class="ft-love__voices">
+      <div class="ft-love__faces" role="group" aria-label="Reviews">
+        <button type="button" class="ft-love__face" aria-pressed="true" aria-controls="ft-q0" aria-label="Review by sumit dhar"><img src="../assets/img/sumit.png" alt="" width="44" height="44"></button>
+        <button type="button" class="ft-love__face" aria-pressed="false" aria-controls="ft-q1" aria-label="Review by Shyju K.J"><img src="../assets/img/shyju.png" alt="" width="44" height="44"></button>
+        <button type="button" class="ft-love__face" aria-pressed="false" aria-controls="ft-q2" aria-label="Review by Ankur Arya"><img src="../assets/img/ankur.png" alt="" width="44" height="44"></button>
+      </div>
+      <div class="ft-love__quotes">
+        <figure class="ft-love__q is-on" id="ft-q0">
+          <blockquote>&ldquo;Very useful platform for buying bond etc. Hassle free user interface. Very effective support team. I am happy with GoldenPi.&rdquo;</blockquote>
+          <figcaption>sumit dhar</figcaption>
+        </figure>
+        <figure class="ft-love__q" id="ft-q1" aria-hidden="true">
+          <blockquote>&ldquo;Best team to deal with for investment in corporate bonds. Thank you Mr. Sai Prasad Ganesan for your best service.&rdquo;</blockquote>
+          <figcaption>Shyju K.J</figcaption>
+        </figure>
+        <figure class="ft-love__q" id="ft-q2" aria-hidden="true">
+          <blockquote>&ldquo;It was really a good experience. Earlier it was almost impossible to invest in bonds but now BD with goldenpi it’s just a few clicks away. Thank you Goldenpi.&rdquo;</blockquote>
+          <figcaption>Ankur Arya</figcaption>
+        </figure>
+      </div>
+      </div>
+    </section>
+    </div>
+
+    <div class="ft-regs">
+      <dl class="ft-ids">
+        <div><dt>SEBI Registration No.:</dt><dd>INZ000310732</dd></div>
+        <div><dt>CIN:</dt><dd>U65990KA2022PTC164941</dd></div>
+        <div><dt>BSE Member ID:</dt><dd>6809</dd></div>
+        <div><dt>NSE Member ID:</dt><dd>90331</dd></div>
+      </dl>
+      <p class="ft-legal-row">Important links: <a class="u" href="terms-and-conditions.html">Terms &amp; Conditions</a> | <a class="u" href="privacy-policy.html">Privacy Policy</a> | <a class="u" href="https://goldenpi.com/investor-resources">Investor Resources</a> | <a class="u" href="https://s3.ap-south-1.amazonaws.com/static.webhost.goldenpi/Investor_Charter/Policies+for+Information.pdf">Policies for Information</a></p>
+      <p>Compliance Officer: Kunal Sharma, Tel. No.: <a class="u" href="tel:080-45685666">080-45685666</a>, Email ID: <a class="u" href="mailto:grievance-gspl@goldenpi.com">grievance-gspl@goldenpi.com</a> (for any compliance &amp; grievance related complaints)</p>
+      <p>Key Managerial Personnel: Abhijit Roy - Designated Director &amp; CEO, Samir Baran Pratihar - Designated Director &amp; CTO</p>
+      <p>Tel. No.: 080-45685666 | Email: <a class="u" href="mailto:contact-us@goldenpi.com">contact-us@goldenpi.com</a></p>
+    </div>
+
+  </div>
+
+  <div class="gp-shell ft__inner">
+    <p class="ft-copy ft-copy--bar">&copy; 2017 - 2026 | GoldenPi Securities Pvt. Ltd.</p>
+  </div>
+<!-- GEN:credits -->
+  <div class="gp-shell ft__inner"><p class="bu-credits"><a class="u" style="display:inline-flex;align-items:center;min-height:44px" href="bond-utsav-winter-credits.html">Photographs via Wikimedia Commons</a></p></div>
+  <!-- /GEN:credits -->
+</footer>
+
+<script type="module" src="../assets/taste-kit/system.js"></script>
+<script type="module" src="../assets/taste-kit/motion/motion.js"></script>
+<script type="module" src="../assets/taste-kit/layout/layout.js"></script>
+<script>
+// Snowfall over the hero's photograph: about 90 flakes of three sizes drifting down a canvas.
+// Runs only while the hero is on screen and the tab is visible; the pause button stops it; under reduced
+// motion one still frame is drawn. Progressive: without script the photograph shows alone.
+(function () {
+  var art = document.querySelector('.hero__art'), cv = art && art.querySelector('.bu-snow');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d'), btn = art.querySelector('.loop-pause');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var flakes = [], w = 0, h = 0, dpr = Math.min(devicePixelRatio || 1, 2), raf = 0, onScreen = true, paused = false, last = 0;
+  function size() {
+    var r = art.getBoundingClientRect(); w = r.width; h = r.height;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(110, w * h / 4200));
+    flakes = Array.from({ length: n }, function () {
+      var z = Math.random();
+      return { x: Math.random() * w, y: Math.random() * h, r: .6 + z * 2.2, v: 12 + z * 34, s: Math.random() * 6.3, a: .35 + z * .55 };
+    });
+    draw(0);
+  }
+  function draw(dt) {
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v * dt; f.s += dt * .8; f.x += Math.sin(f.s) * 10 * dt;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = '#f4f7ff'; ctx.fill();
+    }
+  }
+  function tick(t) {
+    var dt = last ? Math.min((t - last) / 1000, .05) : 0; last = t; draw(dt);
+    raf = requestAnimationFrame(tick);
+  }
+  function run() {
+    cancelAnimationFrame(raf); last = 0;
+    if (!reduce && !paused && onScreen && !document.hidden) raf = requestAnimationFrame(tick);
+  }
+  if (btn) btn.addEventListener('click', function () {
+    paused = !paused; btn.setAttribute('aria-pressed', paused); btn.setAttribute('aria-label', paused ? 'Play snowfall' : 'Pause snowfall');
+    btn.innerHTML = paused ? '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2l9 5-9 5z"/></svg>' : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg>';
+    run();
+  });
+  new ResizeObserver(size).observe(art);
+  new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; run(); }).observe(art);
+  document.addEventListener('visibilitychange', run);
+  size(); run();
+})();
+</script>
+<!-- ggn-footer: scripts; pages/_build.py -->
+<script>
+// footer-login3: the reviews crossfade every 6s while the band is on screen,
+// pause on hover or focus, and stop under reduced motion. The initials pick
+// a review directly. Without script the first review shows.
+(function () {
+  var band = document.querySelector('.ft-love');
+  if (!band) return;
+  var faces = band.querySelectorAll('.ft-love__face');
+  var figs = band.querySelectorAll('.ft-love__q');
+  var at = 0, timer = null, held = false, seen = false;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n) {
+    at = n;
+    figs.forEach(function (f, i) { f.classList.toggle('is-on', i === n); f.setAttribute('aria-hidden', i === n ? 'false' : 'true'); });
+    faces.forEach(function (b, i) { b.setAttribute('aria-pressed', i === n ? 'true' : 'false'); });
+  }
+  function run() {
+    clearInterval(timer);
+    if (reduce || held || !seen) return;
+    timer = setInterval(function () { show((at + 1) % figs.length); }, 6000);
+  }
+  faces.forEach(function (b, i) { b.addEventListener('click', function () { show(i); run(); }); });
+  band.addEventListener('pointerenter', function () { held = true; run(); });
+  band.addEventListener('pointerleave', function () { held = false; run(); });
+  band.addEventListener('focusin', function () { held = true; run(); });
+  band.addEventListener('focusout', function (e) { if (!band.contains(e.relatedTarget)) { held = false; run(); } });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; run(); }, { threshold: 0.3 }).observe(band);
+  }
+})();
+</script>
+<!-- ggn-footer: /scripts; pages/_build.py -->
+</body>
+</html>
