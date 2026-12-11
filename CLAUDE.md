@@ -167,6 +167,7 @@ python3 pages/_collections2.py # -> collections2-*.html (the 11 collection pages
 python3 pages/_utsav.py      # -> bond-utsav.html (from crawl/rendered/bond-utsav.tabs.json)
 python3 pages/_utsav6.py     # -> bond-utsav6.html's listing only (bond-utsav.html's categories, dark, max 6 bonds each; the page itself is hand-made)
 python3 pages/_utsav_winter34.py # -> bond-utsav-winter3.html, bond-utsav-winter4.html (bond-utsav-winter2.html, hand-made, plus an inflation intro in the hero)
+python3 pages/_utsav_winter6.py # -> bond-utsav-winter6.html (bond-utsav-winter5.html, hand-made, plus a Santa sleigh whose gift opens into the Deal of the Day)
 python3 pages/_utsav_live.py # -> bond-utsav-live.html (production UI, from prod_bond-utsav.tabs.json)
 python3 pages/_profile.py    # -> profile.html, profile-no-kyc.html (content/profile.md + Figma 21:2427)
 python3 pages/_profile_v1.py # -> profile2.html, profile-mobile2.html (crawl/design/profile-v59 + profile-mobile-v22; web profile.html, profile-mobile.html; then _build.py, _prototype.py, _web_v1.py)
