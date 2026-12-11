@@ -44,6 +44,12 @@
   @media (min-width: 768px) { .site-bottom-nav { display: none !important; } }
   /* on phones it renders unstyled without the site's scripts (items stacked over the content): hidden too */
   @media (max-width: 767px) { .site-bottom-nav { display: none !important; } }
+  /* stacked hero (under 1024): copy centred; no CTA on phones */
+  @media (max-width: 1023px) {
+    .bond-utsav-hero > .bond-utsav-hero__copy { justify-self: center; align-items: center; text-align: center; margin-inline: auto; }
+    .bond-utsav-hero__copy > * { margin-left: auto !important; margin-right: auto !important; text-align: center; }
+  }
+  @media (max-width: 767px) { .bu-hero-cta { display: none; } }
 </style>
 <style id="bu-intro-css">
   /* INTRO: plays in the right column before the Deal of the Day lands (see _utsav_winter34.py) */
