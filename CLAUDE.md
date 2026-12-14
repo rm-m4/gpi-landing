@@ -168,6 +168,7 @@ python3 pages/_utsav.py      # -> bond-utsav.html (from crawl/rendered/bond-utsa
 python3 pages/_utsav6.py     # -> bond-utsav6.html's listing only (bond-utsav.html's categories, dark, max 6 bonds each; the page itself is hand-made)
 python3 pages/_utsav_winter34.py # -> bond-utsav-winter3.html, bond-utsav-winter4.html (bond-utsav-winter2.html, hand-made, plus an inflation intro in the hero)
 python3 pages/_utsav_winter6.py # -> bond-utsav-winter6.html (bond-utsav-winter5.html, hand-made, plus a Santa sleigh whose gift opens into the Deal of the Day)
+python3 pages/_utsav_winter7.py # -> bond-utsav-winter7.html (bond-utsav-winter5.html, hand-made, with a cabin; Santa walks in on foot and the Deal of the Day rises out of his gift)
 python3 pages/_utsav_live.py # -> bond-utsav-live.html (production UI, from prod_bond-utsav.tabs.json)
 python3 pages/_profile.py    # -> profile.html, profile-no-kyc.html (content/profile.md + Figma 21:2427)
 python3 pages/_profile_v1.py # -> profile2.html, profile-mobile2.html (crawl/design/profile-v59 + profile-mobile-v22; web profile.html, profile-mobile.html; then _build.py, _prototype.py, _web_v1.py)
@@ -197,6 +198,7 @@ python3 pages/_premium21.py   # -> home-premium21.html (home-premium31's whole p
 python3 pages/_premium_landing.py # -> premium-bonds.html, premium-fd.html (pre-login landings: web explore / fixed-deposits content on home-premium16's shell; then _build.py)
 python3 pages/_explore_prelogin.py # -> explore-prelogin.html (web explore, pre-login: signup rail card, login gate after the High Return shelf; then _web_v1.py)
 python3 pages/_fd_prelogin.py # -> premium-fd2.html (web FD page, pre-login: signup card in the rail, home-premium15's branding below)
+python3 pages/_standalone.py bond-utsav-winter7.html # -> share/<page>, one self-contained file to send (local CSS, fonts, images inlined)
 python3 pages/_build.py      # sync header/footer across pages
 python3 pages/_prototype.py  # run LAST: wires the post-login prototype (app7, bond-details7, ipo-details, FD app2, fd-details2, bond-utsav5, portfolio)
 python3 pages/_web_v1.py     # -> web/ (the released pages, flat, short names, own assets, final navbar and footer; and all-pages' Web tab). Run after _prototype.py
