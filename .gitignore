@@ -15,3 +15,6 @@ crawl/.auth/
 
 # Full-size blog originals from crawl/blog_images.sh; assets/img/blog/ holds the web copies.
 crawl/blog-orig/
+
+# Self-contained copies from pages/_standalone.py, for sending to people; not part of the repo.
+share/
